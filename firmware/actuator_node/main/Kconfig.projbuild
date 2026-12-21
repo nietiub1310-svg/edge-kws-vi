@@ -1,0 +1,31 @@
+menu "Actuator node"
+
+    config APP_WIFI_SSID
+        string "WiFi SSID"
+        default "my-wifi"
+
+    config APP_WIFI_PASSWORD
+        string "WiFi password"
+        default ""
+
+    config APP_BROKER_URI
+        string "MQTT broker URI"
+        default "mqtt://192.168.1.10:1883"
+        help
+            IP of the PC running Mosquitto on the same LAN (not localhost).
+
+    config APP_DEVICE_ID
+        string "Device id (topic home/device/<id>/...)"
+        default "light1"
+
+    config APP_RELAY_GPIO
+        int "Relay / LED GPIO"
+        default 4
+        help
+            Avoid strapping pins (GPIO2, 8, 9 on ESP32-C3).
+
+    config APP_RELAY_ACTIVE_LOW
+        bool "Relay is active-low (most cheap relay modules)"
+        default n
+
+endmenu

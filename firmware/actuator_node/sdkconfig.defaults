@@ -1,0 +1,3 @@
+# Shared defaults; personal values (WiFi, broker) go in menuconfig -> sdkconfig (git-ignored)
+CONFIG_ESPTOOLPY_FLASHSIZE_4MB=y
+CONFIG_LOG_DEFAULT_LEVEL_INFO=y

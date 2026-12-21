@@ -1,0 +1,4 @@
+dependencies:
+  idf: ">=6.0"
+  # Since ESP-IDF v6.0 the MQTT client lives in the component registry
+  espressif/mqtt: "*"
