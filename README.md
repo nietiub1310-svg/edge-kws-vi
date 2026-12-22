@@ -1,13 +1,13 @@
 # edge-kws-vi
 
-Nhận dạng wake word tiếng Việt chạy hoàn toàn trên vi điều khiển (ESP32 + ESP32-C3), điều khiển thiết bị qua MQTT và kết nối với hệ thống [Smarthome_KWS](#).
+Nhận dạng wake word tiếng Việt chạy hoàn toàn trên vi điều khiển (ESP32 + ESP32-C3), điều khiển thiết bị qua MQTT.
 
 > 🚧 Đang phát triển (12/2026 – 02/2027)
 
 ## Kiến trúc
 - **ESP32 (node nghe):** mic INMP441 (I2S) → log-mel → model int8 (TFLite Micro) → MQTT
 - **ESP32-C3 (node chấp hành):** nhận lệnh MQTT, điều khiển relay/LED, báo trạng thái
-- **PC:** Mosquitto, Smarthome_KWS (ASR + Rasa), dashboard
+- **PC:** Mosquitto (MQTT broker), dashboard
 
 ## Cấu trúc thư mục
 ```

@@ -34,6 +34,6 @@ menu "KWS node"
         default "light1"
         help
             Lets the demo run without the PC. Leave empty when
-            Smarthome_KWS handles the command after the wake word.
+            another system handles the command after the wake word.
 
 endmenu
