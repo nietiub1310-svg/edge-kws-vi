@@ -1,0 +1,39 @@
+menu "KWS node"
+
+    config APP_WIFI_SSID
+        string "WiFi SSID"
+        default "my-wifi"
+
+    config APP_WIFI_PASSWORD
+        string "WiFi password"
+        default ""
+
+    config APP_BROKER_URI
+        string "MQTT broker URI"
+        default "mqtt://192.168.1.10:1883"
+
+    config APP_I2S_BCLK_GPIO
+        int "INMP441 SCK (BCLK) GPIO"
+        default 26
+
+    config APP_I2S_WS_GPIO
+        int "INMP441 WS (LRCL) GPIO"
+        default 25
+
+    config APP_I2S_DIN_GPIO
+        int "INMP441 SD (data) GPIO"
+        default 33
+
+    config APP_SCORE_THRESHOLD_PCT
+        int "Detection threshold (percent)"
+        range 1 99
+        default 80
+
+    config APP_TARGET_DEVICE
+        string "Device toggled directly on detection (empty = none)"
+        default "light1"
+        help
+            Lets the demo run without the PC. Leave empty when
+            Smarthome_KWS handles the command after the wake word.
+
+endmenu

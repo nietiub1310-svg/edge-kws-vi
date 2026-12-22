@@ -1,0 +1,4 @@
+# Shared defaults; personal values (WiFi, broker) go in menuconfig -> sdkconfig (git-ignored)
+CONFIG_ESPTOOLPY_FLASHSIZE_4MB=y
+CONFIG_PARTITION_TABLE_SINGLE_APP_LARGE=y
+CONFIG_FREERTOS_HZ=1000
