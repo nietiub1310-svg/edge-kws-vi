@@ -21,3 +21,7 @@ Thumbs.db
 
 # Per-developer firmware config (may hold WiFi password)
 firmware/**/sdkconfig
+
+# Generated plots and test cache
+features.png
+.pytest_cache/
