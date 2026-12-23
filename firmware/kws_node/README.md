@@ -9,7 +9,7 @@ INMP441 -I2S-> audio_task -stream buffer-> feature_task -queue-> infer_task -> M
 | File | Role | Status |
 | --- | --- | --- |
 | `audio.c` | I2S capture, 16 kHz mono int16 | written, not yet tested on hardware |
-| `features.c` | log-mel features | placeholder (log energy) |
+| `log_mel.c` | log-mel features | tested on PC against `training/features.py`, not yet on hardware |
 | `model.c` | int8 model | placeholder (reacts to loud sound) |
 | `net.c` | WiFi + MQTT | written, not yet tested on hardware |
 

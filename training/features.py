@@ -1,9 +1,10 @@
-"""Log-mel features, the exact reference for firmware/kws_node/main/features.c.
+"""Log-mel features, the exact reference for firmware/kws_node/main/log_mel.c.
 
 audio (16000 samples) -> 49 frames x 40 mel bins
 
 Per frame: 480 samples (30 ms) -> Hann window -> FFT -> power -> mel filters -> log
 Constants must match firmware/kws_node/main/app_config.h (tests/test_features.py checks).
+tests/test_c_log_mel.py compares the output of both versions.
 """
 import numpy as np
 

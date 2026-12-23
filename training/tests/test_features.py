@@ -15,7 +15,7 @@ def tone(hz: float, amp: float = 0.3) -> np.ndarray:
     return (amp * 32767 * np.sin(2 * np.pi * hz * t)).astype(np.int16)
 
 
-@pytest.mark.parametrize("name", ["SAMPLE_RATE_HZ", "WINDOW_SAMPLES", "HOP_SAMPLES", "N_MELS", "N_FRAMES"])
+@pytest.mark.parametrize("name", ["SAMPLE_RATE_HZ", "WINDOW_SAMPLES", "HOP_SAMPLES", "N_FFT", "N_MELS", "N_FRAMES"])
 def test_constants_match_firmware(name):
     header = (ROOT / "firmware/kws_node/main/app_config.h").read_text(encoding="utf-8")
     assert int(re.search(rf"#define {name} (\d+)", header).group(1)) == getattr(f, name)

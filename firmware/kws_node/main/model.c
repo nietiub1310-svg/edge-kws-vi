@@ -6,12 +6,16 @@ float model_infer(const feature_frame_t *frames)
 {
     float max = -100.0f;
     for (int f = N_FRAMES - 10; f < N_FRAMES; f++) {
-        if (frames[f].mel[0] > max) {
-            max = frames[f].mel[0];
+        float mean = 0.0f;
+        for (int m = 0; m < N_MELS; m++) {
+            mean += frames[f].mel[m] / N_MELS;
+        }
+        if (mean > max) {
+            max = mean;
         }
     }
-    /* log energy: about -9 quiet room, about -3 clap near the mic */
-    float score = (max + 7.0f) / 4.0f;
+    /* rough guess, tune on hardware: about -3 quiet room, about +3 clap near the mic */
+    float score = (max + 1.0f) / 4.0f;
     if (score < 0.0f) score = 0.0f;
     if (score > 1.0f) score = 1.0f;
     return score;

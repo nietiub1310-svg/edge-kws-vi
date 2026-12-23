@@ -14,7 +14,7 @@
 #include "esp_log.h"
 #include "esp_system.h"
 #include "esp_timer.h"
-#include "features.h"
+#include "log_mel.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/queue.h"
 #include "freertos/stream_buffer.h"
@@ -117,6 +117,7 @@ void app_main(void)
     s_frames = xQueueCreate(8, sizeof(feature_frame_t));
     configASSERT(s_samples && s_frames);
 
+    features_init();
     net_start(); /* detection works even if WiFi is down */
     audio_init();
 
