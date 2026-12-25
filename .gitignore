@@ -24,4 +24,5 @@ firmware/**/sdkconfig
 
 # Generated plots and test cache
 features.png
+augment_demo/
 .pytest_cache/
