@@ -6,6 +6,7 @@ dependencies.lock
 
 # Data and models (large files go to Releases)
 data/**/*.wav
+data/public/
 *.tflite
 
 # Python
