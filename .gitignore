@@ -8,6 +8,7 @@ dependencies.lock
 data/**/*.wav
 data/public/
 *.tflite
+models/
 
 # Python
 __pycache__/

@@ -1,4 +1,5 @@
 matplotlib
 numpy
+tensorflow==2.22.1
 pytest
 ziglang
