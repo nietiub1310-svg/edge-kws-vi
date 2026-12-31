@@ -1,7 +1,7 @@
 """Train a model on the practice dataset and draw how it learned.
 
   python training/train.py
-  python training/train.py --model cnn --epochs 30
+  python training/train.py --model ds_cnn --epochs 40
 
 Writes models/<name>.keras (the version with the best val loss), <name>_labels.txt and
 <name>_history.png. The test split is not used here; see evaluate.py.
@@ -18,7 +18,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 from dataset import find_clips, load_features, split_clips
-from models import MODELS
+from models import MODELS, multiplications
 from prepare_data import MINI
 
 OUT = Path(__file__).resolve().parents[1] / "models"
@@ -62,7 +62,9 @@ def main() -> None:
     model = MODELS[args.model](len(labels))
     model.get_layer("normalize").adapt(x_train)
     model.compile(keras.optimizers.Adam(1e-3), loss="sparse_categorical_crossentropy", metrics=["accuracy"])
-    print(f"Model {args.model}: {model.count_params():,} tham số, {len(x_train)} mẫu train, {len(x_val)} mẫu val")
+    print(f"Model {args.model}: {model.count_params():,} tham số, "
+          f"{multiplications(model) / 1e6:.2f} triệu phép nhân mỗi lần đoán")
+    print(f"{len(x_train)} mẫu train, {len(x_val)} mẫu val")
 
     OUT.mkdir(exist_ok=True)
     path = OUT / f"{args.model}.keras"
